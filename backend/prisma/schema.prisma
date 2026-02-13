@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Court {
+  id        String    @id @default(uuid())
+  name      String
+  location  String
+  price     Float
+  bookings  Booking[]
+  slots     Slot[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Booking {
+  id        String   @id @default(uuid())
+  userId    String
+  courtId   String
+  slotId    String   @unique
+  status    String   @default("CONFIRMED")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  court     Court    @relation(fields: [courtId], references: [id])
+  slot      Slot     @relation(fields: [slotId], references: [id])
+}
+
+model Slot {
+  id            String   @id @default(uuid())
+  courtId       String
+  startTime     DateTime
+  endTime       DateTime
+  isUnavailable Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  booking       Booking?
+  court         Court    @relation(fields: [courtId], references: [id])
+}

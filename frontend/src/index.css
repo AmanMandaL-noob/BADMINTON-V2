@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4F46E5;
+  --color-secondary: #ec4899;
+  --color-dark: #0f172a;
+  --color-light: #f8fafc;
+  --color-accent: #8b5cf6;
+
+  --font-family-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-dark);
+    /* Fallback */
+    background-color: transparent;
+    color: var(--color-light);
+    font-family: var(--font-family-sans);
+    overflow-x: hidden;
+  }
+}
+
+.canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+}
+
+.app-overlay {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  /* Let clicks pass through to 3D scene where there is no UI */
+  min-height: 100vh;
+}
+
+.app-overlay * {
+  pointer-events: auto;
+  /* Re-enable clicks on UI elements */
+}
+
+@layer components {
+  .btn-primary {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 0.5rem;
+    transition: all 0.3s;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    font-weight: 600;
+  }
+
+  .btn-primary:hover {
+    background-color: #4338ca;
+    box-shadow: 0 10px 15px -3px rgb(79 70 229 / 0.3);
+  }
+}
